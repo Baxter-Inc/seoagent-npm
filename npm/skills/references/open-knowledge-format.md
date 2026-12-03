@@ -86,6 +86,10 @@ Cross-link concepts with **relative markdown links only** (`[Pricing](concepts/p
 
 **If the project already serves `/llms.txt` from a route** (`app/llms.txt/route.ts`, `src/pages/llms.txt.ts`, `src/routes/llms.txt/+server.ts`, …), SEOAgent detects it and publishes nothing: a file in the static dir would shadow that route and silently replace working behaviour. It still writes `.seoagent/llms.md`, so you can compare. Tell the user their route owns the file — they either keep it current themselves, or delete the route to hand ownership to SEOAgent.
 
+## Markdown twins — a `.md` copy of each article
+
+On request only: a plain-Markdown copy of each article at its URL plus `.md` (`/blog/x.md`), for assistants that fetch pages. Turning it on adds one file per article and needs one host rule. **Read `references/markdown-twins.md` first.**
+
 ## CLI commands
 
 - `seoagent okf` — status (is a bundle present? how many files?)
@@ -93,4 +97,5 @@ Cross-link concepts with **relative markdown links only** (`[Pricing](concepts/p
 - `seoagent okf validate` — assert every file has `type`, timestamps are ISO-8601, and all relative links resolve
 - `seoagent okf publish` — copy the bundle into `<public_dir>/.well-known/okf/` on demand
 - `seoagent llms` — generate + publish `llms.txt`
+- `seoagent twins status|on|off|refresh` — Markdown twins (see `references/markdown-twins.md`)
 - `seoagent sync` — does the publish half of both, automatically, every time

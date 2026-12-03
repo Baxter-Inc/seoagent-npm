@@ -37,7 +37,7 @@ Detail lives in `references/` — load on demand with `Read`.
 | Schema / JSON-LD | `references/schema-markup.md` |
 | Rewriting an existing page | `references/rewrite-protocol.md` |
 | Sitemap maintenance | `references/sitemaps.md` |
-| OKF bundle (AEO/GEO) | `references/open-knowledge-format.md` |
+| OKF, `.md` twins | `references/open-knowledge-format.md` · `references/markdown-twins.md` |
 | Inbox actions | `references/inbox.md` |
 | Pull-receipt triage | `references/pull-receipt.md` |
 | First setup: schedule the weekday run | `references/recurring-runs.md` |
@@ -169,7 +169,7 @@ Then per article in priority order: read the cluster file for role and metadata;
 
 Re-audit: read `audit/latest.md`, re-run Phase 1, diff fixed / new / regressed (`[x]`→`[ ]`), preserving still-fixed checkboxes. Append the comparison to `changelog.md` and sync. Report as `## 📊 Since Last Audit` → `✅ Fixed (N)` / `🆕 New Issues (N)` / `⚠️ Regressions (N)` / `Stable`, then the standard options.
 
-OKF bundle — on any OKF / "make my site AI-readable" / "get cited by AI" / AEO/GEO ask: **read `references/open-knowledge-format.md` first**, fill `.seoagent/okf/` from `.seoagent/` artifacts **replacing every placeholder**, then `seoagent okf validate` and fix every error. Publishing is automatic — the next sync copies the bundle to `<public_dir>/.well-known/okf/` and regenerates `llms.txt` (never hand-write it). Then **tell the user to commit and deploy**. Measure with `seoagent citations`.
+OKF bundle — on any OKF / "make my site AI-readable" / "get cited by AI" / AEO/GEO ask: **read `references/open-knowledge-format.md` first**, fill `.seoagent/okf/` from `.seoagent/` artifacts **replacing every placeholder**, then `seoagent okf validate` and fix every error. Publishing is automatic: the next sync copies the bundle to `<public_dir>/.well-known/okf/` and regenerates `llms.txt` (never hand-write it). Then **tell the user to commit and deploy**. Measure with `seoagent citations`.
 
 ## Rules
 
