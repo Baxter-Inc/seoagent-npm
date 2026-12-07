@@ -2,6 +2,16 @@
 
 JSON-LD is the recommended format. Embed in `<script type="application/ld+json">` tags in `<head>`. The article frontmatter `json_ld` array becomes one or more `<script>` tags at render time.
 
+## Three rules for every JSON-LD block
+
+Google turns markup into entities when it indexes a page, and AI Mode and AI Overviews answer from those entities, not from the live page's JSON-LD (Google, Search Central Live Zurich, 2026-12-04). So markup only counts if it is in the page Google indexes, and a wrong value in it becomes a wrong fact in Google's index.
+
+1. **In the HTML the server sends.** Render JSON-LD on the server or at build time: the page component, the layout, or the static template. Never add it from client-side JavaScript after load (`useEffect`, a tag manager, a third-party script): crawlers that do not run JavaScript, most AI crawlers among them, never see it. Check with `curl -s <url> | grep -c 'application/ld+json'`: the count must include your blocks.
+2. **Only what a visitor can see.** No `FAQPage` unless the questions and answers are on the page, no `HowTo` unless the steps are, no `Review` or `AggregateRating` without real reviews shown on it. Markup describing content the page does not show is a spam signal.
+3. **The same values as the page.** Build every field from the same data the page renders (title, dates, prices, FAQ answers, steps), copied word for word, never retyped or paraphrased. When the page changes, the markup changes with it.
+
+Schema helps search engines and AI answers understand a page and makes it eligible for rich results. It is not required for AI search and does not by itself get a page cited: never promise the user citations from adding it.
+
 ## Recommended Schema by Page Type
 
 | Page type | Required | Add when relevant |

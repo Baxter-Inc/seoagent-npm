@@ -282,7 +282,7 @@ Recommendation: "The OKF bundle exists in `.seoagent/okf/` but isn't served. Che
 ### `faq_section_missing_on_pillar`
 Check: page is page_type=pillar but has no `<h2>` containing "FAQ" or "Frequently Asked Questions".
 Severity: `low`
-Recommendation: "Add an FAQ section with 5-7 H3 questions. Powers FAQ schema and AI Overview citations."
+Recommendation: "Add an FAQ section with 5-7 H3 questions. Answer what searchers ask next, and once the section is on the page, mark it up as `FAQPage` with the same questions and answers, word for word."
 
 ## Schema Markup
 
