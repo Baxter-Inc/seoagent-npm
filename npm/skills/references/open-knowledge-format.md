@@ -17,6 +17,8 @@ Two locations, and confusing them is how this work becomes invisible:
 
 Crawlers only ever read the SERVED copy. `seoagent sync` mirrors source → served on every run, so you never have to copy files by hand — but it publishes **only** a bundle that is (a) filled in, with no scaffold placeholders left, and (b) clean under `seoagent okf validate`. Serving skeleton or broken markdown to an answer engine is worse than serving nothing, so those two gates are hard.
 
+**Edit the source only; never write, copy or delete files in the served folder.** The publish step owns it, and the two folders are not meant to match file for file. It leaves out, on purpose, (a) every file whose `resource:` is a page the site removed or redirects and (b) every file `index.md` does not link, and it deletes the served copy of one. To serve a file, link it from `.seoagent/okf/index.md`, and only when its page is live. When `seoagent okf publish` says the folder is already current, it is: it lists what it left out and why. `seoagent okf plan` shows the same without writing.
+
 `public_dir:` in `.seoagent/project.md` decides where "served" is; `init` auto-detects it (`public` for Next.js/Vite/Astro, `static` for SvelteKit/Gatsby/Hugo). If sync says it couldn't find one, set it by hand.
 
 **The user still has to commit and deploy the published files.** Say so explicitly when you finish a bundle — it is the one step neither you nor the CLI can do.
@@ -96,6 +98,7 @@ On request only: a plain-Markdown copy of each article at its URL plus `.md` (`/
 - `seoagent okf scaffold` — create the starter `index.md` + `log.md`
 - `seoagent okf validate` — assert every file has `type`, timestamps are ISO-8601, and all relative links resolve
 - `seoagent okf publish` — copy the bundle into `<public_dir>/.well-known/okf/` on demand
+- `seoagent okf plan` — what a publish would serve and what it leaves out, without writing anything
 - `seoagent llms` — generate + publish `llms.txt`
 - `seoagent twins status|on|off|refresh` — Markdown twins (see `references/markdown-twins.md`)
 - `seoagent sync` — does the publish half of both, automatically, every time
