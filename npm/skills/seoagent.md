@@ -20,7 +20,7 @@ No `.seoagent/` yet? Run `seoagent init` **in the MAIN repo root**, never a work
 
 ## When to load reference files
 
-Detail lives in `references/` — load on demand with `Read`.
+Load `references/` on demand with `Read`.
 
 | Task / situation | Read |
 |---|---|
@@ -30,6 +30,7 @@ Detail lives in `references/` — load on demand with `Read`.
 | Keyword research | `references/keyword-research.md` |
 | Migration after a pivot/rebrand | `references/migration-planning.md` |
 | Landing page, or editing a designed page (homepage, landing, pricing) | `references/landing-pages.md` |
+| Buttons, links, forms; `agent_ready_markup` | `references/agent-friendly.md` |
 | Pillar / sub-pillar / long-tail article | `references/pillar-articles.md` · `references/sub-pillar-articles.md` · `references/long-tail-articles.md` |
 | Listicle ("Top N" / "Best X") | `references/listicle-articles.md` |
 | Product screenshots (SaaS) | `references/screenshots.md` |
@@ -126,7 +127,7 @@ This step is not optional and not "when useful": any audit, technical-SEO review
 
 ### Evidence-citation contract
 
-Every finding or recommendation — in `audit/latest.md` and in chat — either carries an **`Evidence:`** citation (quote the `evidence.md` entry or name the fetch you just ran) or is explicitly labeled **`Hypothesis`** and phrased as one. A line with neither is invalid output. **"Add X" recommendations are FORBIDDEN unless evidence shows absence on the LIVE page**; for an uncrawled page an "add X" is at most a `Hypothesis`. Tag every finding `Confirmed` / `Likely` / `Hypothesis`, and never emit an unverified specific (price, line number, competitor name) as bare fact. `seoagent verify-recs` enforces this — its `CORRECTION` lines are authoritative.
+Every finding or recommendation — in `audit/latest.md` and in chat — either carries an **`Evidence:`** citation (quote the `evidence.md` entry or name the fetch you just ran) or is explicitly labeled **`Hypothesis`** and phrased as one. **"Add X" recommendations are FORBIDDEN unless evidence shows absence on the LIVE page**; for an uncrawled page an "add X" is at most a `Hypothesis`. Tag every finding `Confirmed` / `Likely` / `Hypothesis`, and never emit an unverified specific (price, line number, competitor name) as bare fact. `seoagent verify-recs` enforces this — its `CORRECTION` lines are authoritative.
 
 > A `critical` `upstream_dependency_unreachable` or `page_renders_empty` **stops Phase 2** — go to `references/publishing.md`. Briefs generated against a broken publishing path are wasted work.
 

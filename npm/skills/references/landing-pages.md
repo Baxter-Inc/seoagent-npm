@@ -44,6 +44,7 @@ Not every landing page needs all 9. Homepage and pricing keep all. Feature pages
 - H2s for each major section
 - H3s within sections for sub-points
 - No H4+ unless critical — if you need depth, the page is too long
+- Buttons, links and form fields follow `references/agent-friendly.md`: real `<button>` and `<a href>`, labelled fields, one `<main>`
 
 ## Headline Formulas (in order of preference)
 
