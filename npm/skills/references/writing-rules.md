@@ -41,6 +41,16 @@ Cut these and state the point: "it's worth noting", "it's important to note", "a
 - **Direct verbs**: "made a decision" → "decided"; "has the ability to" → "can".
 - **Active voice with human subjects**: "The team shipped it Tuesday" beats "the decision emerged". Never let inanimate things do human verbs.
 
+## Facts worth quoting
+
+AI answers cite a page for what other pages do not say. Every fact below needs a real source; leave it out rather than invent it.
+
+- **Prices** (every page type): state another company's price only after you opened its page today, link it, and write "(checked <date>)" next to it. On a refresh, check each one again.
+- **One number of the site's own**: a real figure from the owner's data, tests or bills, in a sentence that makes sense quoted alone. None on file? Ask the owner, or leave it out.
+- **Guides, pillars, comparisons and how-tos**: state one real limitation as a plain fact. When the reader is choosing a product or provider, the "When not to" section also names the real alternative for the readers it does not suit.
+- **Guides, pillars and comparisons for buyers**: say who the product is for, which setups it works with, and the price and limits buyers compare, from `context.md`.
+- Listicles, FAQs and long-tail answers need only the first two.
+
 ## Formatting
 
 - Em dashes: at most 1–2 in the whole piece. No clusters, no decorative dashes.
