@@ -269,7 +269,7 @@ Three things to notice:
 2. **Priority badges** (`p:high · ⇧ +12% CTR · ⏱ 2 min`) tell you *which* actions to run first. The picker pre-selects high-priority entries by default — one Enter ships the highest-leverage work.
 3. **Declines self-ack.** When the agent decides an action is off-strategy, ambiguous, or a false positive, it emits `__DECLINED__: <reason>` and `seoagent ack --failed --reason "…"` fires automatically. You never type the reason by hand.
 
-## CLI Commands (all 22)
+## CLI Commands
 
 Grouped by what they're for. Run as bare `seoagent <cmd>` after the one-time `npm install -g @seoagent-official/seoagent`. (Or `npx -y @seoagent-official/seoagent@latest <cmd>` for a one-shot CI invocation.)
 
@@ -281,6 +281,12 @@ Grouped by what they're for. Run as bare `seoagent <cmd>` after the one-time `np
 | `login` | Connect this CLI to seoagent.com (browser OAuth flow). Free dashboard access; required for `sync` / `process` / `ack` / paid features. **You can be logged into multiple sites at once** — run `login` again from a different project and it adds that site rather than replacing the first; each project auto-selects its own via `.seoagent/project.md`'s domain. |
 | `logout` | Clear stored credentials for the current project's site. `--all` clears every site this machine is logged into. |
 | `uninstall` | Remove `.seoagent/`, the skill, and the sync hook. `--global` also wipes the login session and cache. |
+
+**One pull request, no account**
+
+| Command | What it does |
+|---|---|
+| `fix` | Checks your live site, makes up to 5 SEO fixes in this repo (titles, descriptions, canonicals, `robots.txt`, sitemap, structured data, alt text), runs your own checks, and opens a pull request with `gh`. Runs on your Claude login or `ANTHROPIC_API_KEY`. If a check fails, it opens nothing. `--dry-run` only lists the fixes; `--yes` skips the questions; `--check "<command>"` names the checks to run. |
 
 **The autopilot loop**
 
@@ -343,7 +349,11 @@ same `keywords --peek` lookup, shown to you in the output) so you see real
 keyword data immediately; that request carries your project domain, exactly
 like a manual `--peek`.
 
-Opt out of both with either:
+`seoagent fix` sends the same anonymous ping when it starts and when it ends;
+the event name says how it ended (for example `fix_pr_opened`). It never
+includes your site, your repo or your code.
+
+Opt out of all of these with either:
 
 ```bash
 export SEOAGENT_TELEMETRY=0   # SEOAgent-specific
