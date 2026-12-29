@@ -298,6 +298,17 @@ Check: `evidence.md` shows the homepage has **no `Organization` `@type`** (and n
 Severity: `medium`
 Recommendation (only if genuinely absent): "Add `Organization` JSON-LD on homepage with name, url, logo, sameAs links to social profiles."
 
+### `social_links_missing`
+Check: the homepage's "social profiles linked on the page" line in `evidence.md` says none, **and** you know at least one real profile URL of the business: it is in the JSON-LD `sameAs` on that same line, elsewhere in the repo (a config file, a contact page, an email template), or in the owner's own notes.
+Severity: `low`
+Recommendation: "Link the business's own social profiles ({URLs}) in the site footer as ordinary, crawlable `<a href>` links, and list the same URLs in the homepage's `Organization` `sameAs`."
+
+- **Never guess a profile URL**, and never build one from the brand name: a link to a stranger's account is worse than none. When you know no profile URL, do not write this finding. Ask the owner in your summary instead: "Do you have a LinkedIn, Instagram, X, YouTube or Facebook page for the business? Send me the addresses and I'll link them in the footer."
+- The visible link is the point. `sameAs` alone does not pass this check.
+- Two or three profiles the business really runs are enough; do not suggest opening empty accounts. Tell the owner to put the site's address in each profile's website field, so the link goes both ways.
+- Do not promise a ranking gain. In SEO Roast's study of December 2026 (1.2 million Google results), sites with 2 to 3 linked platforms ranked about 3 positions higher than similar sites with none, and links in both directions did better than one-way links. That is a correlation, and Google does not list it as a ranking factor.
+- A page that builds its footer in the browser may show none in the server HTML. If the page is marked as a client-rendered shell, skip this check.
+
 ### `note_schema_detection_limitation`
 Schema is verified from `evidence.md` (raw-HTML JSON-LD parse), not WebFetch. If the crawl couldn't run, treat any "no schema" conclusion as `Hypothesis` and tell the user: "Test your pages at https://search.google.com/test/rich-results — I couldn't verify JSON-LD via WebFetch (it strips `<script>` blocks). Run `seoagent crawl` for a verified read."
 
