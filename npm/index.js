@@ -1561,14 +1561,14 @@ ${i.length?`${n} lists ${i.map(l=>`**${F(l.competitor)}**`).join(", ")}, and SEO
 and a place buyers compare products.
 
 **Confirm first.** This creates a public profile in the owner's name on someone else's site. Show
-the owner the prepared listing below and submit only when they say yes, in this session. With no
-person in the session (a scheduled run, a bot), do nothing and do not ack: leave it pending.
+the owner the prepared listing below and ask if they want it. With no person in the session (a
+scheduled run, a bot), do nothing and do not ack: leave it pending.
 
 ${Ll(t)}
 ## Where and how
 
 - Form: ${F(t.form_url)??"no direct URL: see the notes"}
-- Account: ${t.account_required===!1?"not needed":`${n} needs a vendor account in the owner's name`}. **Never create it and never accept terms for the owner.** If the owner is signed in to ${n} in your browser, fill the form after their yes. Otherwise give them the prepared listing to paste.
+- Account: ${t.account_required===!1?"not needed":`${n} needs a vendor account in the owner's name`}. **The owner fills in the form by hand.** Do not fill it in with a browser tool, not even in the owner's own browser: G2 and Capterra forbid automated browsers, and SaaSHub asks that no agent submits. Never create the account and never accept terms for the owner. Give them the prepared listing to paste.
 - Verification: ${F(t.expected_verification)??"unknown"}
 - Notes: ${F(t.directory_notes)??"-"}
 - Cost: ${F(t.cost)??"unknown"}${i.length?`
@@ -1594,13 +1594,13 @@ ${a.map(l=>`- **${F(l.field)}**: ${F(l.value)??""}`).join(`
 
 ## How to close this out
 
-Submitted (or the owner submitted it with you):
+The owner submitted it:
 
 \`\`\`bash
 ${w(`ack ${e.id}`)} --url "<the listing URL, if shown>"
 \`\`\`
 
-The owner must finish it (verify a work email, submit it themselves while signed in):
+You gave the owner the text, and they will submit it (or verify a work email) later:
 
 \`\`\`bash
 ${w(`ack ${e.id}`)} --verify "<what the owner must do>" --verify-type email
